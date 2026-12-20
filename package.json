@@ -1,0 +1,23 @@
+{
+  "name": "curry-career",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "斯蒂芬·库里职业生涯可视化网页 - React + Vite + GitHub Pages",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "framer-motion": "^11.11.17",
+    "react-countup": "^6.5.3",
+    "lucide-react": "^0.468.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.5"
+  }
+}
