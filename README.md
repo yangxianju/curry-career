@@ -1,5 +1,7 @@
 # Stephen Curry · 库里生涯
 
+> 🏀 在线地址：https://yangxianju.github.io/curry-career/
+
 一个用 React + Vite 制作的斯蒂芬·库里职业生涯可视化网页。采用勇士蓝金配色，包含滚动动画、数据图表、生涯时间线和荣誉墙，通过 GitHub Actions 自动部署到 GitHub Pages。
 
 ## 技术栈
@@ -28,38 +30,51 @@ npm run preview
 
 ## 部署到 GitHub Pages（完整流程）
 
-### 第一步：本地初始化仓库并推送
+### 第零步：准备 GitHub 访问令牌（PAT）
+
+本机没有配置 git 凭证，HTTPS 推送需要 Personal Access Token（账号密码方式已被 GitHub 禁用）。
+
+1. 打开 https://github.com/settings/tokens → **Generate new token** → **Generate new token (classic)**
+2. Note 随便填（如 `curry-site`），Expiration 选 `90 days`
+3. 勾选 **`repo`** 权限（展开后全选其下子项）
+4. 拉到最底部点 **Generate token**，**立即复制**那串 `ghp_` 开头的令牌（只显示一次）
+
+### 第一步：在 GitHub 网页创建空仓库
+
+1. 登录 github.com → 右上角 **+** → **New repository**
+2. Repository name 填 `curry-career`
+3. 选 **Public**（GitHub Pages 免费版要求公开仓库）
+4. **不要**勾选 README、.gitignore、license（保持完全空仓库）
+5. 点 **Create repository**
+
+### 第二步：本地推送（本地仓库已 init 并 commit 完成）
 
 ```bash
-# 进入项目目录
-cd curry-career
+cd /c/Users/15915/WorkBuddy/2026-12-20-15-52-28/curry-career
 
-# 初始化 git 仓库
-git init
-
-# 添加所有文件
-git add .
-
-# 提交
-git commit -m "Initial commit: Curry career site"
-
-# 关联远程仓库（把 <用户名> 换成你的 GitHub 用户名）
-git remote add origin https://github.com/<你的用户名>/curry-career.git
-
-# 推送到 main 分支
+# 确认分支为 main
 git branch -M main
+
+# 关联远程仓库
+git remote add origin https://github.com/yangxianju/curry-career.git
+
+# 推送（会弹出凭据窗口）
 git push -u origin main
 ```
 
-> 推送前需先在 GitHub 网页上创建一个名为 `curry-career` 的空仓库（不要勾选初始化 README）。
+弹出凭据窗口时：
+- Username 填 `yangxianju`
+- Password **粘贴第零步生成的 PAT**（不是 GitHub 登录密码）
 
-### 第二步：开启 GitHub Pages
+> 如果 push 时提示 `remote origin already exists`，说明之前加过，跳过 `git remote add` 那行，或先执行 `git remote remove origin` 再重加。
+
+### 第三步：开启 GitHub Pages
 
 1. 打开仓库 → **Settings** → 左侧 **Pages**
 2. **Build and deployment** → Source 选择 **GitHub Actions**
 3. 无需手动选择分支，workflow 会自动部署
 
-### 第三步：等待自动部署
+### 第四步：等待自动部署
 
 - 每次 `git push` 到 `main` 分支，`.github/workflows/deploy.yml` 会自动运行
 - 在仓库的 **Actions** 标签可以看到构建进度
