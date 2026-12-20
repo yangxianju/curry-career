@@ -2,7 +2,7 @@
 
 > 🏀 在线地址：https://yangxianju.github.io/curry-career/
 
-一个用 React + Vite 制作的斯蒂芬·库里职业生涯可视化网页。采用勇士蓝金配色，包含滚动动画、数据图表、生涯时间线和荣誉墙，通过 GitHub Actions 自动部署到 GitHub Pages。
+一个用 React + Vite 制作的斯蒂芬·库里职业生涯可视化网页。采用勇士蓝金配色，包含滚动动画、生涯数据卡片、带照片的生涯时间线、B 站现场视频弹窗、数据走势图、打法解析、封神之战与荣誉墙，通过 GitHub Actions 自动部署到 GitHub Pages。
 
 ## 技术栈
 
@@ -96,17 +96,24 @@ git push
 ```
 curry-career/
 ├── .github/workflows/deploy.yml   # 自动部署配置
-├── public/favicon.svg             # 站点图标
+├── public/
+│   ├── favicon.svg                # 站点图标
+│   └── images/                    # 球员照片与视频封面（已压缩）
 ├── src/
 │   ├── main.jsx                   # 入口
-│   ├── App.jsx                    # 主容器 + 导航
+│   ├── App.jsx                    # 主容器 + 导航 + 滚动高亮
 │   ├── data/curry.js              # 所有生涯数据（集中维护）
 │   ├── components/
-│   │   ├── Hero.jsx               # 首屏
+│   │   ├── Hero.jsx               # 首屏（文字 + 照片拼贴）
+│   │   ├── Ticker.jsx             # 荣誉滚动跑马灯
+│   │   ├── Story.jsx              # 球员档案
 │   │   ├── StatsSection.jsx       # 生涯数据卡片
-│   │   ├── Timeline.jsx           # 生涯时间线
+│   │   ├── Timeline.jsx           # 生涯时间线（每节点配照片）
+│   │   ├── Moments.jsx            # 经典时刻视频（B 站播放器弹窗）
 │   │   ├── Records.jsx            # 纪录展示
-│   │   ├── Charts.jsx             # 得分 / 三分走势图
+│   │   ├── Charts.jsx             # 得分 / 单季三分 / 累计三分走势图
+│   │   ├── Playstyle.jsx          # 四种打法武器
+│   │   ├── Games.jsx              # 封神之战
 │   │   ├── Honors.jsx             # 荣誉墙
 │   │   └── Footer.jsx             # 页脚
 │   └── styles/index.css           # 全部样式
@@ -114,6 +121,12 @@ curry-career/
 ├── package.json
 └── vite.config.js
 ```
+
+## 素材来源
+
+- **照片**：来自 Wikimedia Commons（Keith Allison、Erik Drost 等摄影师，CC BY / CC BY-SA 许可），仅作裁剪压缩，保留在 `public/images/`。
+- **视频**：通过 B 站官方外链播放器嵌入（`player.bilibili.com`），版权归原 UP 主所有，网页不存储任何视频文件。视频 ID 集中在 `src/data/curry.js` 的 `videos` 字段，可自行替换。
+- 若某条视频失效或被删除，可在 `videos` 中更换 `bvid` 与 `poster` 即可。
 
 ## 数据来源
 

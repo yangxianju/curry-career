@@ -47,7 +47,7 @@ export default function StatsSection() {
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-index">01 / 生涯数据</span>
+          <span className="section-index">02 / 生涯数据</span>
           <h2 className="section-title">数字背后的<span>传奇</span></h2>
           <p className="section-sub">17 个赛季，1069 场比赛，数据不会说谎——他就是历史最佳射手。</p>
         </motion.div>

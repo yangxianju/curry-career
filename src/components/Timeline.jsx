@@ -19,13 +19,19 @@ function TimelineItem({ event, index }) {
         <span className={`node-dot ${event.highlight ? 'highlight' : ''}`} />
       </div>
       <div className={`timeline-card ${event.highlight ? 'highlight' : ''}`}>
-        <div className="card-top">
-          <span className="card-year">{event.year}</span>
-          <span className="card-tag">{event.tag}</span>
+        <div className="card-photo">
+          <img src={event.img} alt={event.caption || event.title} loading="lazy" />
+          <span className="card-photo-year">{event.year}</span>
         </div>
-        <div className="card-date">{event.date}</div>
-        <h3 className="card-title">{event.title}</h3>
-        <p className="card-desc">{event.desc}</p>
+        <div className="card-body">
+          <div className="card-top">
+            <span className="card-date">{event.date}</span>
+            <span className="card-tag">{event.tag}</span>
+          </div>
+          <h3 className="card-title">{event.title}</h3>
+          <p className="card-desc">{event.desc}</p>
+          {event.caption && <div className="card-caption">📷 {event.caption}</div>}
+        </div>
       </div>
     </motion.div>
   )
@@ -42,14 +48,14 @@ export default function Timeline() {
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-index">02 / 生涯轨迹</span>
+          <span className="section-index">03 / 生涯轨迹</span>
           <h2 className="section-title">从 2009 到<span>现在</span></h2>
-          <p className="section-sub">一条改变篮球运动的时间线，滚动查看每个关键节点。</p>
+          <p className="section-sub">一条改变篮球运动的时间线，每个节点都有影像记录。</p>
         </motion.div>
 
         <div className="timeline-track">
           <div className="timeline-spine" />
-          {timeline.map((event, i) => <TimelineItem key={i} event={event} index={i} />)}
+          {timeline.map((event, i) => <TimelineItem key={event.year + event.title} event={event} index={i} />)}
         </div>
       </div>
     </section>

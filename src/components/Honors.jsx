@@ -38,7 +38,7 @@ export default function Honors() {
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-index">05 / 荣誉陈列室</span>
+          <span className="section-index">09 / 荣誉陈列室</span>
           <h2 className="section-title">满墙的<span>荣耀</span></h2>
           <p className="section-sub">个人荣誉、团队冠军与纪录——一份写不完的清单。</p>
         </motion.div>

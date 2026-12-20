@@ -24,7 +24,7 @@ function RecordCard({ record, index }) {
 
 export default function Records() {
   return (
-    <section className="section records-section">
+    <section id="records" className="section records-section">
       <div className="section-inner">
         <motion.div
           className="section-head"
@@ -33,7 +33,7 @@ export default function Records() {
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-index">03 / 纪录簿</span>
+          <span className="section-index">05 / 纪录簿</span>
           <h2 className="section-title">写进<span>历史</span>的数字</h2>
         </motion.div>
         <div className="record-grid">

@@ -1,25 +1,31 @@
 import { useState, useEffect } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import Hero from './components/Hero.jsx'
+import Ticker from './components/Ticker.jsx'
+import Story from './components/Story.jsx'
 import StatsSection from './components/StatsSection.jsx'
 import Timeline from './components/Timeline.jsx'
+import Moments from './components/Moments.jsx'
 import Records from './components/Records.jsx'
 import Charts from './components/Charts.jsx'
+import Playstyle from './components/Playstyle.jsx'
+import Games from './components/Games.jsx'
 import Honors from './components/Honors.jsx'
 import Footer from './components/Footer.jsx'
 import { Menu, X } from 'lucide-react'
 
 const navItems = [
   { id: 'hero', label: '首页' },
-  { id: 'stats', label: '生涯数据' },
-  { id: 'timeline', label: '生涯轨迹' },
-  { id: 'records', label: '纪录' },
-  { id: 'charts', label: '走势' },
+  { id: 'story', label: '档案' },
+  { id: 'stats', label: '数据' },
+  { id: 'timeline', label: '轨迹' },
+  { id: 'moments', label: '影像' },
   { id: 'honors', label: '荣誉' },
 ]
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [active, setActive] = useState('hero')
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 })
 
@@ -27,6 +33,20 @@ export default function App() {
     const onScroll = () => setMenuOpen(false)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const sections = navItems.map((n) => document.getElementById(n.id)).filter(Boolean)
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id)
+        })
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
+    )
+    sections.forEach((s) => io.observe(s))
+    return () => io.disconnect()
   }, [])
 
   const scrollTo = (id) => {
@@ -45,7 +65,13 @@ export default function App() {
         </button>
         <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
           {navItems.map((item) => (
-            <button key={item.id} onClick={() => scrollTo(item.id)}>{item.label}</button>
+            <button
+              key={item.id}
+              className={active === item.id ? 'active' : ''}
+              onClick={() => scrollTo(item.id)}
+            >
+              {item.label}
+            </button>
           ))}
         </div>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="菜单">
@@ -55,10 +81,15 @@ export default function App() {
 
       <main>
         <Hero />
+        <Ticker />
+        <Story />
         <StatsSection />
         <Timeline />
+        <Moments />
         <Records />
         <Charts />
+        <Playstyle />
+        <Games />
         <Honors />
       </main>
       <Footer />

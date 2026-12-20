@@ -88,6 +88,16 @@ export default function Charts() {
   const [tab, setTab] = useState('ppg')
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-100px' })
+  const cumulative = useMemo(() => {
+    let sum = 0
+    return threeTrend.map((d) => ({ season: d.season, total: (sum += d.threes) }))
+  }, [])
+
+  const legendText = {
+    ppg: '常规赛场均得分（分）',
+    threes: '常规赛单季三分命中（记）',
+    total: '生涯常规赛三分累计命中（记）',
+  }[tab]
 
   return (
     <section id="charts" className="section charts-section">
@@ -99,7 +109,7 @@ export default function Charts() {
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-index">04 / 数据走势</span>
+          <span className="section-index">06 / 数据走势</span>
           <h2 className="section-title">十七年，一条<span>曲线</span></h2>
           <p className="section-sub">从新秀到 MVP，每一个赛季的起伏都清晰可见。</p>
         </motion.div>
@@ -113,16 +123,21 @@ export default function Charts() {
         >
           <div className="chart-tabs">
             <button className={tab === 'ppg' ? 'active' : ''} onClick={() => setTab('ppg')}>场均得分</button>
-            <button className={tab === 'threes' ? 'active' : ''} onClick={() => setTab('threes')}>三分命中</button>
+            <button className={tab === 'threes' ? 'active' : ''} onClick={() => setTab('threes')}>单季三分</button>
+            <button className={tab === 'total' ? 'active' : ''} onClick={() => setTab('total')}>累计三分</button>
           </div>
-          {tab === 'ppg' ? (
+          {tab === 'ppg' && (
             <LineChart data={scoringTrend} dataKey="ppg" color="var(--chart-c1)" unit="分" max={35} />
-          ) : (
+          )}
+          {tab === 'threes' && (
             <LineChart data={threeTrend} dataKey="threes" color="var(--chart-c2)" unit="记" max={450} />
           )}
+          {tab === 'total' && (
+            <LineChart data={cumulative} dataKey="total" color="var(--chart-c3)" unit="记" max={4500} />
+          )}
           <div className="chart-legend">
-            <span className="legend-dot" style={{ background: tab === 'ppg' ? 'var(--chart-c1)' : 'var(--chart-c2)' }} />
-            {tab === 'ppg' ? '常规赛场均得分（分）' : '常规赛单季三分命中（记）'} · 数据截至 2025-26 赛季
+            <span className="legend-dot" style={{ background: tab === 'ppg' ? 'var(--chart-c1)' : tab === 'threes' ? 'var(--chart-c2)' : 'var(--chart-c3)' }} />
+            {legendText} · 数据截至 2025-26 赛季
           </div>
         </motion.div>
       </div>
