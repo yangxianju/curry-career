@@ -449,6 +449,23 @@ img { display: block; }
 .card-desc { font-size: 13px; color: var(--muted); line-height: 1.75; }
 .card-caption { font-size: 11.5px; color: #7488ac; margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(255, 255, 255, 0.1); }
 
+/* 节点 / 荣誉 / 战役上的现场视频入口 */
+.card-video-btn, .honor-video-btn, .game-play {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid rgba(255, 199, 44, 0.5);
+  background: rgba(4, 13, 28, 0.72);
+  color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+  white-space: nowrap; transition: all 0.25s;
+}
+.card-video-btn:hover, .honor-video-btn:hover, .game-play:hover {
+  background: var(--gold); color: var(--ink); border-color: var(--gold);
+  transform: translateY(-1px);
+}
+.card-video-btn { position: absolute; right: 14px; top: 14px; z-index: 2; }
+.honor-video-btn { margin-left: auto; padding: 5px 11px; font-size: 11px; }
+.game-play { margin-left: 12px; vertical-align: middle; }
+
 /* ---------- moments / videos ---------- */
 .moments-section { background: linear-gradient(180deg, var(--ink), #07172f 55%, var(--ink)); }
 .video-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -700,4 +717,7 @@ img { display: block; }
   .footer-main { flex-direction: column; align-items: flex-start; gap: 18px; }
   .hero-badge { width: 70px; height: 70px; font-size: 38px; }
   .card-photo-year { font-size: 30px; }
+  .honor-head { flex-wrap: wrap; }
+  .honor-video-btn { margin-left: 48px; }
+  .game-play { margin-left: 0; margin-top: 8px; }
 }

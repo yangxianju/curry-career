@@ -101,6 +101,7 @@ export const timeline = [
     highlight: true,
     img: asset('t-2015.jpg'),
     caption: '2015 年，库里招牌的出手',
+    video: 'BV1eNpu6gEnW',
   },
   {
     year: '2015-16',
@@ -111,6 +112,7 @@ export const timeline = [
     highlight: true,
     img: asset('t-2016.jpg'),
     caption: '2016 年，对阵奇才',
+    video: 'BV15TgG6pE9D',
   },
   {
     year: '2017-18',
@@ -140,6 +142,7 @@ export const timeline = [
     highlight: true,
     img: asset('t-2021.jpg'),
     caption: '三代三分王同框：雷·阿伦、雷吉·米勒与库里',
+    video: 'BV1HU4y1K7D2',
   },
   {
     year: '2021-22',
@@ -150,6 +153,7 @@ export const timeline = [
     highlight: true,
     img: asset('t-2022.jpg'),
     caption: '2022 年全明星赛，单场 16 记三分',
+    video: 'BV19a411L7aR',
   },
   {
     year: '2024',
@@ -160,6 +164,7 @@ export const timeline = [
     highlight: true,
     img: asset('t-2024.jpg'),
     caption: '2024 年巴黎奥运会',
+    video: 'BV13MjV6AEqo',
   },
   {
     year: '2025',
@@ -270,24 +275,28 @@ export const games = [
     vs: '对灰熊',
     stat: '46 分 · 10 记三分',
     desc: '常规赛收官战，勇士 73 胜 9 负刷新历史，库里单季三分定格在 402 记。',
+    video: 'BV15TgG6pE9D',
   },
   {
     date: '2021.12.14',
     vs: '对尼克斯',
     stat: '2974 记三分',
     desc: '麦迪逊广场花园，超越雷·阿伦成为 NBA 历史三分王，仅用 789 场。',
+    video: 'BV1HU4y1K7D2',
   },
   {
     date: '2022.06.10',
     vs: '总决赛 G4 · 凯尔特人',
     stat: '43 分 · 10 篮板',
     desc: '1-2 落后时客场爆发，将系列赛扳平，最终夺得个人首座 FMVP。',
+    video: 'BV19a411L7aR',
   },
   {
     date: '2024.08.10',
     vs: '奥运决赛 · 法国',
     stat: '24 分 · 8 记三分',
     desc: '末节 2 分 43 秒内连中 4 记三分，98-87 锁定金牌，“晚安巴黎”载入史册。',
+    video: 'BV13MjV6AEqo',
   },
   {
     date: '2025.03.13',
@@ -298,10 +307,10 @@ export const games = [
 ]
 
 export const honors = [
-  { category: '团队荣誉', items: ['4× NBA 总冠军（2015/2017/2018/2022）', '6× 总决赛（2015–2019、2022）', '2024 巴黎奥运金牌', '2× 世界杯金牌（2010/2014）'] },
-  { category: '个人荣誉', items: ['2× 常规赛 MVP（2015/2016）', 'NBA 历史唯一全票 MVP', '2022 总决赛 MVP', '2022 西决 MVP', 'NBA 75 大巨星'] },
+  { category: '团队荣誉', items: ['4× NBA 总冠军（2015/2017/2018/2022）', '6× 总决赛（2015–2019、2022）', '2024 巴黎奥运金牌', '2× 世界杯金牌（2010/2014）'], video: 'BV1eNpu6gEnW' },
+  { category: '个人荣誉', items: ['2× 常规赛 MVP（2015/2016）', 'NBA 历史唯一全票 MVP', '2022 总决赛 MVP', '2022 西决 MVP', 'NBA 75 大巨星'], video: 'BV15TgG6pE9D' },
   { category: '全明星', items: ['12× 全明星（11 次首发）', '2× 全明星赛 MVP（2022/2025）', '2× 三分大赛冠军（2015/2021）', '2011 技巧挑战赛冠军'] },
-  { category: '纪录与领先', items: ['历史三分王（4248 记）', '季后赛三分王（650 记）', '单季 402 记三分（唯一 400+）', '生涯罚球命中率历史第一', '2× 得分王（2016/2021）'] },
+  { category: '纪录与领先', items: ['历史三分王（4248 记）', '季后赛三分王（650 记）', '单季 402 记三分（唯一 400+）', '生涯罚球命中率历史第一', '2× 得分王（2016/2021）'], video: 'BV1HU4y1K7D2' },
 ]
 
 export const records = [

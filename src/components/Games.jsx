@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
+import { Play } from 'lucide-react'
 import { games } from '../data/curry.js'
 
-export default function Games() {
+export default function Games({ onPlay }) {
   return (
     <section id="games" className="section games-section">
       <div className="section-inner">
@@ -32,7 +33,18 @@ export default function Games() {
                 <div className="game-vs">{g.vs}</div>
                 <p className="game-desc">{g.desc}</p>
               </div>
-              <div className="game-stat">{g.stat}</div>
+              <div className="game-stat">
+                {g.stat}
+                {g.video && (
+                  <button
+                    className="game-play"
+                    onClick={() => onPlay(g.video)}
+                    aria-label={`观看现场视频：${g.vs}`}
+                  >
+                    <Play size={13} fill="currentColor" /> 看现场
+                  </button>
+                )}
+              </div>
             </motion.div>
           ))}
         </div>

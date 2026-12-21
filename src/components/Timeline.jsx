@@ -1,8 +1,9 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { Play } from 'lucide-react'
 import { timeline } from '../data/curry.js'
 
-function TimelineItem({ event, index }) {
+function TimelineItem({ event, index, onPlay }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
   const isLeft = index % 2 === 0
@@ -22,6 +23,15 @@ function TimelineItem({ event, index }) {
         <div className="card-photo">
           <img src={event.img} alt={event.caption || event.title} loading="lazy" />
           <span className="card-photo-year">{event.year}</span>
+          {event.video && (
+            <button
+              className="card-video-btn"
+              onClick={() => onPlay(event.video)}
+              aria-label={`观看现场视频：${event.title}`}
+            >
+              <Play size={14} fill="currentColor" /> 看现场
+            </button>
+          )}
         </div>
         <div className="card-body">
           <div className="card-top">
@@ -37,7 +47,7 @@ function TimelineItem({ event, index }) {
   )
 }
 
-export default function Timeline() {
+export default function Timeline({ onPlay }) {
   return (
     <section id="timeline" className="section timeline-section">
       <div className="section-inner">
@@ -55,7 +65,7 @@ export default function Timeline() {
 
         <div className="timeline-track">
           <div className="timeline-spine" />
-          {timeline.map((event, i) => <TimelineItem key={event.year + event.title} event={event} index={i} />)}
+          {timeline.map((event, i) => <TimelineItem key={event.year + event.title} event={event} index={i} onPlay={onPlay} />)}
         </div>
       </div>
     </section>

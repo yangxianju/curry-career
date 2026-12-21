@@ -115,6 +115,7 @@ curry-career/
 │   │   ├── Playstyle.jsx          # 四种打法武器
 │   │   ├── Games.jsx              # 封神之战
 │   │   ├── Honors.jsx             # 荣誉墙
+│   │   ├── VideoModal.jsx         # 全局视频弹窗（B 站播放器）
 │   │   └── Footer.jsx             # 页脚
 │   └── styles/index.css           # 全部样式
 ├── index.html
@@ -125,7 +126,7 @@ curry-career/
 ## 素材来源
 
 - **照片**：来自 Wikimedia Commons（Keith Allison、Erik Drost 等摄影师，CC BY / CC BY-SA 许可），仅作裁剪压缩，保留在 `public/images/`。
-- **视频**：通过 B 站官方外链播放器嵌入（`player.bilibili.com`），版权归原 UP 主所有，网页不存储任何视频文件。视频 ID 集中在 `src/data/curry.js` 的 `videos` 字段，可自行替换。
+- **视频**：通过 B 站官方外链播放器嵌入（`player.bilibili.com`），版权归原 UP 主所有，网页不存储任何视频文件。视频 ID 集中在 `src/data/curry.js` 的 `videos` 字段，可自行替换。时间线节点、荣誉卡片和封神之战列表中的「看现场」按钮共用同一个弹窗（`VideoModal.jsx`），在对应数据项上填 `video: 'BV...'` 即可接入。
 - 若某条视频失效或被删除，可在 `videos` 中更换 `bvid` 与 `poster` 即可。
 
 ## 数据来源

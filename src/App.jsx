@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import Hero from './components/Hero.jsx'
 import Ticker from './components/Ticker.jsx'
@@ -13,6 +13,8 @@ import Games from './components/Games.jsx'
 import Honors from './components/Honors.jsx'
 import Footer from './components/Footer.jsx'
 import { Menu, X } from 'lucide-react'
+import VideoModal from './components/VideoModal.jsx'
+import { videos } from './data/curry.js'
 
 const navItems = [
   { id: 'hero', label: '首页' },
@@ -26,6 +28,11 @@ const navItems = [
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [active, setActive] = useState('hero')
+  const [activeVideo, setActiveVideo] = useState(null)
+  const openVideo = useCallback((bvid) => {
+    setActiveVideo(videos.find((v) => v.bvid === bvid) || null)
+  }, [])
+  const closeVideo = useCallback(() => setActiveVideo(null), [])
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 })
 
@@ -84,15 +91,16 @@ export default function App() {
         <Ticker />
         <Story />
         <StatsSection />
-        <Timeline />
-        <Moments />
+        <Timeline onPlay={openVideo} />
+        <Moments onPlay={openVideo} />
         <Records />
         <Charts />
         <Playstyle />
-        <Games />
-        <Honors />
+        <Games onPlay={openVideo} />
+        <Honors onPlay={openVideo} />
       </main>
       <Footer />
+      <VideoModal video={activeVideo} onClose={closeVideo} />
     </div>
   )
 }
